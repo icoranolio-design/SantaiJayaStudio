@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Santai Jaya Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --navy:#0d1f4e;--blue:#1e5fc2;--sky:#4a9de8;--light:#a8d8f8;
+  --bg:#f7fbff;--muted:#5a7299;--border:rgba(74,157,232,.15);
+  --green:#1a6e4a;--green-light:#e3f8ee;--green-text:#155c3c;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:#f7fbff;
+  background-image:radial-gradient(circle,#c0d8f0 1.2px,transparent 1.2px);
+  background-size:22px 22px;
+  min-height:100vh;
+  padding-bottom:72px;
+}
+.page{display:none}
+.page.active{display:block}
+
+/* ── NAV ── */
+nav{
+  background:var(--navy);
+  height:54px;
+  display:flex;align-items:center;
+  padding:0 16px;
+  position:sticky;top:0;z-index:100;
+  gap:12px;
+}
+.nav-brand{
+  font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;
+  color:#fff;white-space:nowrap;flex-shrink:0;
+  display:flex;align-items:center;gap:7px;
+}
+.nav-pip{width:7px;height:7px;border-radius:50%;background:var(--sky);flex-shrink:0}
+.nav-links{
+  display:flex;gap:4px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;flex:1;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  flex-shrink:0;
+  color:#8ab4d8;font-size:.75rem;font-weight:500;
+  padding:5px 11px;border-radius:7px;
+  text-decoration:none;transition:background .15s,color .15s;
+  white-space:nowrap;
+}
+.nav-links a:hover{background:rgba(74,157,232,.18);color:#fff}
+
+/* ── WRAP ── */
+.wrap{max-width:660px;margin:0 auto;padding:24px 16px 16px}
+
+/* ── EYEBROW ── */
+.eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.ans .eyebrow{color:var(--sky)}
+.sj  .eyebrow{color:#2da870}
+
+/* ── SEC HEAD ── */
+.sec-head{margin-bottom:14px}
+.sec-head h2{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--navy)}
+
+/* ── CARD ── */
+.card{
+  background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:0 2px 14px rgba(13,31,78,.07);
+  border:1px solid var(--border);margin-bottom:16px;
+}
+/* 16:9 thumb */
+.thumb{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#0d1f4e}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+.thumb-logo{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.thumb-title{
+  font-family:'Syne',sans-serif;font-size:.82rem;font-weight:800;
+  color:#fff;letter-spacing:.07em;opacity:.9;
+}
+.thumb-sub{font-size:.68rem;color:rgba(255,255,255,.5);letter-spacing:.04em}
+/* photo hint badge */
+.photo-hint{
+  position:absolute;top:8px;right:8px;
+  background:rgba(0,0,0,.45);color:#fff;
+  font-size:.62rem;font-weight:600;padding:3px 8px;border-radius:6px;
+  letter-spacing:.04em;backdrop-filter:blur(4px);
+}
+
+.card-body{padding:15px 17px 17px}
+.card-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:4px}
+.card-desc{color:var(--muted);font-size:.84rem;line-height:1.65;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.tag{font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:99px}
+.tag-blue{background:#ddeeff;color:var(--blue)}
+.tag-green{background:var(--green-light);color:var(--green-text)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 20px;border-radius:9px;
+  font-weight:600;font-size:.84rem;text-decoration:none;
+  border:none;cursor:pointer;transition:opacity .15s,transform .15s;
+}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-discord{background:#5865f2;color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-sm{padding:7px 15px;font-size:.78rem}
+
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{
+  background:#fff;border:1px solid var(--border);
+  border-radius:11px;padding:13px 15px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.step-n{
+  flex-shrink:0;width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;color:#fff;
+}
+.step-n-blue{background:linear-gradient(135deg,var(--blue),var(--sky))}
+.step-n-green{background:linear-gradient(135deg,#1a6e4a,#2da870)}
+.step h4{font-family:'Syne',sans-serif;font-size:.86rem;font-weight:800;color:var(--navy);margin-bottom:2px}
+.step p{color:var(--muted);font-size:.8rem;line-height:1.6}
+
+/* ── MENU GRID ── */
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:400px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.mitem{
+  background:#fff;border:1px solid var(--border);
+  border-radius:11px;padding:13px 6px 11px;
+  text-align:center;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:transform .15s,box-shadow .15s;cursor:pointer;
+}
+.mitem:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(13,31,78,.09)}
+.micon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.micon-blue{background:#ddeeff}
+.micon-green{background:var(--green-light)}
+.mlabel{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;color:var(--navy)}
+
+/* ── NEWS ── */
+.news-list{display:flex;flex-direction:column;gap:10px}
+.news-card{
+  background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  display:flex;gap:0;
+}
+.news-thumb{
+  width:100px;flex-shrink:0;
+  background:#0d1f4e;position:relative;overflow:hidden;
+}
+.news-thumb img{width:100%;height:100%;object-fit:cover}
+.news-thumb-ph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:4px;
+}
+.news-thumb-ph span{font-size:.6rem;color:rgba(255,255,255,.4);text-align:center;padding:0 4px}
+.news-info{padding:12px 14px;flex:1;min-width:0}
+.news-date{font-size:.65rem;color:var(--muted);font-weight:500;margin-bottom:3px}
+.news-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.news-excerpt{font-size:.78rem;color:var(--muted);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-empty{
+  background:#fff;border:1px dashed rgba(74,157,232,.25);border-radius:12px;
+  padding:28px;text-align:center;color:var(--muted);font-size:.84rem;
+}
+
+/* ── NEWS FORM MODAL ── */
+.modal-bg{
+  display:none;position:fixed;inset:0;background:rgba(13,31,78,.5);
+  z-index:300;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(3px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:#fff;border-radius:20px 20px 0 0;
+  width:100%;max-width:660px;
+  padding:24px 20px 32px;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy)}
+.modal-close{
+  background:none;border:none;cursor:pointer;
+  width:30px;height:30px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:1.2rem;transition:background .15s;
+}
+.modal-close:hover{background:#f0f4f8}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.75rem;font-weight:600;color:var(--navy);margin-bottom:5px}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid var(--border);border-radius:9px;
+  padding:9px 12px;font-size:.84rem;font-family:'Inter',sans-serif;
+  color:var(--navy);background:#fff;outline:none;
+  transition:border-color .15s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--sky)}
+.field textarea{resize:vertical;min-height:80px}
+.field-hint{font-size:.7rem;color:var(--muted);margin-top:4px}
+.img-preview{
+  margin-top:6px;width:100%;aspect-ratio:16/9;border-radius:9px;
+  border:1px dashed rgba(74,157,232,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:var(--muted);background:#f7fbff;overflow:hidden;
+}
+.img-preview img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+
+/* ── DIVIDER ── */
+hr.div{border:none;height:1px;background:rgba(74,157,232,.12);margin:24px 0}
+
+/* ── BOTTOM TAB ── */
+.tab-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--navy);height:62px;
+  display:flex;z-index:200;
+  box-shadow:0 -1px 16px rgba(0,0,0,.18);
+}
+.tab-ind{
+  position:absolute;top:0;height:2px;
+  background:var(--sky);width:50%;border-radius:0 0 2px 2px;
+  transition:left .22s cubic-bezier(.4,0,.2,1);
+}
+.tab{
+  flex:1;background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-family:'Inter',sans-serif;color:#6a8fb0;transition:color .15s;
+}
+.tab.on{color:var(--light)}
+.t-icon{display:flex;align-items:center;justify-content:center}
+.t-label{font-size:.62rem;font-weight:600;letter-spacing:.04em}
+
+/* ── SVG icon helpers ── */
+svg.ic{display:block;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     PAGE 1 — ABDI NEGARA SIMULATOR
+══════════════════════════════════ -->
+<div class="page ans active" id="page-ans">
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-pip"></div>
+    ABDI NEGARA SIMULATOR
+  </div>
+  <div class="nav-links">
+    <a href="#ans-discord">Discord</a>
+    <a href="#ans-game">Game</a>
+    <a href="#ans-tutorial">Tutorial</a>
+    <a href="#ans-berita">Berita</a>
+    <a href="#ans-menu">Menu</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- DISCORD -->
+  <div id="ans-discord" style="margin-bottom:32px">
+    <div class="sec-head">
+      <div class="eyebrow">Server Resmi</div>
+      <h2>Discord Komunitas</h2>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#0d1f4e,#1e5fc2)">
+        <!-- Ganti src dengan linkfotocdn kamu -->
+        <!-- <img src="linkfotocdn" alt="Banner ANS"/> -->
+        <div class="thumb-placeholder">
+          <div class="thumb-logo">
+            <!-- shield icon -->
+            <svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="thumb-title">ABDI NEGARA SIMULATOR</div>
+          <div class="thumb-sub">Discord Server Resmi</div>
+        </div>
+        <div class="photo-hint">Foto: linkfotocdn</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Bergabung ke Discord ANS</div>
+        <div class="card-desc">Pusat komunitas kami. Rekrutmen divisi, pengumuman, event rutin, dan ribuan member aktif siap menyambut kamu.</div>
+        <div class="tags">
+          <span class="tag tag-blue">1.000+ Member</span>
+          <span class="tag tag-blue">Event Rutin</span>
+          <span class="tag tag-blue">Rekrutmen Aktif</span>
+        </div>
+        <a href="https://discord.gg/abdinegara" target="_blank" class="btn btn-discord">
+          <!-- discord icon -->
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Bergabung Discord
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- GAME -->
+  <div id="ans-game" style="margin-bottom:32px">
+    <div class="sec-head">
+      <div class="eyebrow">Platform Bermain</div>
+      <h2>Link Game</h2>
+    </div>
+
+    <!-- Game card 1 -->
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#0d1f4e,#2060c0)">
+        <!-- <img src="linkfotocdn" alt="Roblox ANS"/> -->
+        <div class="thumb-placeholder">
+          <div class="thumb-logo">
+            <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M9 9h6v6H9z"/>
+            </svg>
+          </div>
+          <div class="thumb-title">ROBLOX — Server Utama</div>
+          <div class="thumb-sub">Abdi Negara Simulator</div>
+        </div>
+        <div class="photo-hint">Foto: linkfotocdn</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">ANS Server Roblox Utama</div>
+        <div class="card-desc">Server utama komunitas di Roblox. Mode patroli, operasi gabungan, dan event mingguan tersedia setiap hari.</div>
+        <div class="tags">
+          <span class="tag tag-blue">Roblox</span>
+          <span class="tag tag-blue">Gratis</span>
+          <span class="tag tag-blue">Server Utama</span>
+        </div>
+        <a href="https://www.roblox.com/" target="_blank" class="btn btn-blue">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Buka di Roblox
+        </a>
+      </div>
+    </div>
+
+    <!-- Game card 2 -->
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#1a3270,#4a9de8)">
+        <!-- <img src="linkfotocdn" alt="Roblox ANS 2"/> -->
+        <div class="thumb-placeholder">
+          <div class="thumb-logo">
+            <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M9 9h6v6H9z"/>
+            </svg>
+          </div>
+          <div class="thumb-title">ROBLOX — Server Event</div>
+          <div class="thumb-sub">Mode Operasi Khusus</div>
+        </div>
+        <div class="photo-hint">Foto: linkfotocdn</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">ANS - Abdi Negara Simulator</div>
+        <div class="card-desc">Server khusus event dan operasi besar komunitas. Hanya aktif saat ada kegiatan resmi atau rekrutmen massal.</div>
+        <div class="tags">
+          <span class="tag tag-blue">Roblox</span>
+          <span class="tag tag-blue">Event Only</span>
+          <span class="tag tag-blue">Member Only</span>
+        </div>
+        <a href="#" class="btn btn-blue">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Buka di Roblox
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- TUTORIAL -->
+  <div id="ans-tutorial" style="margin-bottom:32px">
+    <div class="sec-head">
+      <div class="eyebrow">Panduan</div>
+      <h2>Tutorial Cara Main</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n step-n-blue">1</div>
+        <div>
+          <h4>Gabung Discord ANS</h4>
+          <p>Kunjungi discord.gg/abdinegara, klik terima undangan, dan verifikasi akun kamu.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n step-n-blue">2</div>
+        <div>
+          <h4>Baca Peraturan</h4>
+          <p>Pahami seluruh aturan RP di channel #panduan-rp sebelum memulai aktivitas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n step-n-blue">3</div>
+        <div>
+          <h4>Daftar Divisi</h4>
+          <p>Pilih divisi sesuai minat: Reskrim, Lantas, Sabhara, Intelkam, Brimob, atau Humas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n step-n-blue">4</div>
+        <div>
+          <h4>Ikuti Seleksi</h4>
+          <p>Jalani wawancara atau tes tertulis. Pantau jadwal di channel #pengumuman.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n step-n-blue">5</div>
+        <div>
+          <h4>Mulai Bermain</h4>
+          <p>Setelah diterima, akses channel divisi dan langsung terjun ke server Roblox.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- BERITA -->
+  <div id="ans-berita" style="margin-bottom:32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div>
+        <div class="eyebrow">Informasi</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--navy)">Berita & Pengumuman</h2>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="openModal('ans')">
+        <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Buat Berita
+      </button>
+    </div>
+    <div class="news-list" id="news-ans">
+      <div class="news-empty" id="empty-ans">Belum ada berita. Tekan "Buat Berita" untuk menambahkan.</div>
+    </div>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- MENU -->
+  <div id="ans-menu" style="margin-bottom:8px">
+    <div class="sec-head">
+      <div class="eyebrow">Navigasi</div>
+      <h2>Menu Utama</h2>
+    </div>
+    <div class="menu-grid">
+      <a href="#" class="mitem">
+        <div class="micon micon-blue"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1e5fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="mlabel">Beranda</div>
+      </a>
+      <a href="#" class="mitem">
+        <div class="micon micon-blue"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1e5fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div class="mlabel">Daftar</div>
+      </a>
+      <a href="#" class="mitem">
+        <div class="micon micon-blue"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1e5fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <di
